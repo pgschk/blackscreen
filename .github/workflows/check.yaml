@@ -8,7 +8,7 @@ on:
 env:
   IMAGE: blackscreen:pr
   # renovate: datasource=github-releases depName=aquasecurity/trivy
-  TRIVY_VERSION: v0.76.2
+  TRIVY_VERSION: v0.77.0
 
 jobs:
   actionlint:
