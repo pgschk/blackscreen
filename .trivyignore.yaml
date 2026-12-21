@@ -1,5 +1,0 @@
-# Accepted risks: findings Trivy may hide in CI until expired_at.
-# Not for "not affected" claims; those go in vex/openvex.json.
-# Each entry is limited to the installed package version, so it stops
-# applying once the base image updates the package.
-vulnerabilities: []

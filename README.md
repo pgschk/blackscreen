@@ -19,7 +19,7 @@ build provenance attached:
 
 - `ghcr.io/pgschk/blackscreen:latest`: the newest release
 - `ghcr.io/pgschk/blackscreen:vX.Y.Z`, `:vX.Y`, `:vX`: GitHub releases
-- `ghcr.io/pgschk/blackscreen:main`: rolling, rebuilt on every push to `main`
+- `ghcr.io/pgschk/blackscreen:main`: rolling, rebuilt on every push to `main` and weekly
 
 Verify the signature:
 
@@ -88,7 +88,5 @@ Open:
 
 ## Release
 
-Create a GitHub release with a new `vX.Y.Z` tag on `main`. CI only tags an
-image after it passed the Trivy scan (`vex/openvex.json` and
-`.trivyignore.yaml` list the reviewed exceptions); a weekly workflow
-rescans `:main` and the newest release.
+Merging to `main` updates `:main`. For a versioned image, create a GitHub release with a new `vX.Y.Z` tag on
+`main`. CI only tags an image after it passed `smoke-test.sh`.
