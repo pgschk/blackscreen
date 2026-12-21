@@ -1,11 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Updates at any time (fast preset); GitHub Actions in one PR; nothing automerges unless a rule here says so",
+  "description": "Updates at any time (fast preset); GitHub Actions in one PR; everything but majors merges itself once check.yaml passes",
   "extends": [
     "github>pgschk/renovate-config",
     "github>pgschk/renovate-config:fast"
   ],
   "packageRules": [
+    {
+      "description": "Digests and minors merge themselves too (patches already do), base image and Actions alike",
+      "matchUpdateTypes": ["digest", "pin", "pinDigest", "minor"],
+      "schedule": ["at any time"],
+      "automerge": true
+    },
     {
       "description": "All GitHub Actions updates in one PR",
       "matchManagers": [
