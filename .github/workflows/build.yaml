@@ -15,7 +15,7 @@ on:
   release:
     types: [published]
   schedule:
-    - cron: '0 4 * * 1' # weekly, Monday 04:00 UTC
+    - cron: '0 4 * * 5' # weekly, Friday 04:00 UTC, so a bad build can be fixed on the weekend
   workflow_dispatch:
 
 env:
